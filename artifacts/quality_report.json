@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "check": "telemetry_window_present",
+      "status": "PASS",
+      "detail": "1.00h of spans"
+    },
+    {
+      "check": "freshness_sla",
+      "status": "PASS",
+      "detail": "newest span 0 minutes before ingest, SLA 360m"
+    },
+    {
+      "check": "no_orphan_child_spans",
+      "status": "PASS",
+      "detail": "0 spans with a missing parent"
+    },
+    {
+      "check": "span_id_unique",
+      "status": "PASS",
+      "detail": "0 duplicate span ids"
+    },
+    {
+      "check": "no_negative_durations",
+      "status": "PASS",
+      "detail": "0 negative durations"
+    },
+    {
+      "check": "low_volume_windows_flagged",
+      "status": "PASS",
+      "detail": "0 of 156 windows under 20 requests, reported not dropped"
+    },
+    {
+      "check": "unit_economics_defined",
+      "status": "PASS",
+      "detail": "0 hours with no successful request"
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "status": "HEALTHY"
+}

@@ -1,0 +1,13 @@
+{
+  "requests_generated": 20000,
+  "spans_generated": 60000,
+  "generate_seconds": 2.39,
+  "ingest_spans_per_second": 53483.5,
+  "ingest_seconds": 1.12,
+  "replay_spans_inserted": 0,
+  "replay_duplicates_skipped": 60000,
+  "dbt_build_seconds": 5.46,
+  "dbt_summary": "22:18:15  Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+  "quality_status": "HEALTHY",
+  "quality_checks_passed": "7/7"
+}

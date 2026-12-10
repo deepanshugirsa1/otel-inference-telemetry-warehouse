@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: telemetry
+    description: OTLP spans landed by the collector file exporter and src/load.py.
+    schema: main
+    tables:
+      - name: raw_spans
+        description: One row per span, keyed by span_id. Exactly-once on reload.
+        columns:
+          - name: span_id
+            tests: [not_null, unique]
+          - name: trace_id
+            tests: [not_null]
+          - name: duration_ms
+            tests: [not_null]
+      - name: ingest_batches

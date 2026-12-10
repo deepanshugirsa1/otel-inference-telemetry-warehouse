@@ -1,0 +1,59 @@
+version: 2
+models:
+  - name: stg_inference_requests
+    description: One row per inference request, assembled from its three spans.
+    columns:
+      - name: trace_id
+        tests: [not_null, unique]
+      - name: model
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["llama-3.1-8b-instruct", "llama-3.1-70b-instruct",
+                       "whisper-large-v3", "embed-bge-large"]
+      - name: tenant_id
+        tests: [not_null]
+      - name: total_ms
+        tests: [not_null]
+      - name: output_tokens
+        tests: [not_null]
+
+  - name: mart_inference_latency
+    description: >
+      Latency percentiles per model, replica and five-minute window.
+      Grain: model x replica_id x five_minute_bucket. Percentiles are
+      quantile_cont over completed requests, errors included, because a
+      request that failed slowly still consumed the GPU.
+    columns:
+      - name: model
+        tests: [not_null]
+      - name: p95_total_ms
+        tests: [not_null]
+      - name: error_rate
+        tests: [not_null]
+
+  - name: mart_inference_throughput
+    description: "Requests and tokens served per minute. Grain: model x minute."
+    columns:
+      - name: requests_per_second
+        tests: [not_null]
+
+  - name: mart_token_usage
+    description: "Billable token consumption. Grain: tenant x model x hour."
+    columns:
+      - name: total_tokens
+        tests: [not_null]
+
+  - name: mart_unit_economics
+    description: >
+      GPU cost per request, per successful request, and per 1K output tokens.
+      Grain: model x gpu_type x hour.
+    columns:
+      - name: cost_per_successful_request_usd
+        tests: [not_null]
+
+  - name: mart_cold_start
+    description: "Cold-start rate and its p95 latency penalty. Grain: model."
+    columns:
+      - name: model
+        tests: [not_null, unique]

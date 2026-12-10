@@ -1,0 +1,7 @@
+otel_inference_telemetry:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: ../data/telemetry.duckdb
+      threads: 4

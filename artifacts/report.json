@@ -1,0 +1,69 @@
+{
+  "requests": 20000,
+  "p50_ms": 185.7,
+  "p95_ms": 1629.9,
+  "p99_ms": 3853.1,
+  "error_rate": 0.0205,
+  "worst_window": {
+    "model": "llama-3.1-70b-instruct",
+    "replica": "llama-3.1-70b-instruct-2",
+    "window": "2026-12-10 21:55:00",
+    "requests": 142,
+    "p95_ms": 4327.0
+  },
+  "replica_drift": {
+    "model": "llama-3.1-70b-instruct",
+    "replica": "llama-3.1-70b-instruct-2",
+    "p95_ms": 2949.6,
+    "requests": 1656,
+    "times_slower_than_best_peer": 1.57
+  },
+  "unit_economics": [
+    {
+      "model": "llama-3.1-70b-instruct",
+      "gpu_cost_usd": 2.2653,
+      "cost_per_successful_request_usd": 0.00046,
+      "wasted_on_failures_usd": 0.1072
+    },
+    {
+      "model": "whisper-large-v3",
+      "gpu_cost_usd": 0.3191,
+      "cost_per_successful_request_usd": 6.5e-05,
+      "wasted_on_failures_usd": 0.0125
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "gpu_cost_usd": 0.1882,
+      "cost_per_successful_request_usd": 3.8e-05,
+      "wasted_on_failures_usd": 0.0068
+    },
+    {
+      "model": "embed-bge-large",
+      "gpu_cost_usd": 0.0221,
+      "cost_per_successful_request_usd": 5e-06,
+      "wasted_on_failures_usd": 0.001
+    }
+  ],
+  "cold_start": [
+    {
+      "model": "embed-bge-large",
+      "rate": 0.0372,
+      "p95_penalty_ms": 4024.3
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "rate": 0.0369,
+      "p95_penalty_ms": 3848.1
+    },
+    {
+      "model": "whisper-large-v3",
+      "rate": 0.0322,
+      "p95_penalty_ms": 3632.2
+    },
+    {
+      "model": "llama-3.1-70b-instruct",
+      "rate": 0.0387,
+      "p95_penalty_ms": 3079.6
+    }
+  ]
+}

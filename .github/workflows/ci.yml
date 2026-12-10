@@ -1,0 +1,30 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule:
+    - cron: "17 6 * * *"   # the pipeline is a product; run it on a schedule too
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: unit tests
+        run: pytest tests/ -q
+      - name: end-to-end demo, dbt build and quality gates
+        run: python run_demo.py 20000
+      - name: fail the build if the warehouse is unhealthy
+        run: |
+          python - <<'PY'
+          import json, sys
+          q = json.load(open("artifacts/quality_report.json"))
+          print(q["status"], q["passed"], "/", q["total"])
+          sys.exit(0 if q["status"] == "HEALTHY" else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warehouse-artifacts
+          path: artifacts/

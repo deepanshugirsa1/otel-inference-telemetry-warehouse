@@ -1,0 +1,14 @@
+name: otel_inference_telemetry
+version: "1.0.0"
+config-version: 2
+profile: otel_inference_telemetry
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+models:
+  otel_inference_telemetry:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

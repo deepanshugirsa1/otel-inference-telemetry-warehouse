@@ -1,0 +1,49 @@
+# Governed metric definitions. One definition, one grain, one owner.
+# Anything that reads these marts - a dashboard, an agent, a notebook - uses
+# these names and nothing else.
+version: 1
+owner: data-platform
+
+metrics:
+  - name: p95_latency_ms
+    description: 95th percentile end-to-end request latency, queue time included.
+    source: mart_inference_latency.p95_total_ms
+    grain: [model, replica_id, five_minute_bucket]
+    aggregation: quantile_cont(0.95)
+    reaggregation: forbidden          # percentiles do not average across windows
+    includes_errors: true
+    edge_cases:
+      - Failed requests are included; they occupied the GPU.
+      - A window with fewer than 20 requests is reported but flagged low_volume.
+
+  - name: error_rate
+    description: Share of requests whose root span carries STATUS_CODE_ERROR.
+    source: mart_inference_latency.error_rate
+    grain: [model, replica_id, five_minute_bucket]
+    aggregation: sum(errors) / sum(requests)
+    reaggregation: ratio_of_sums      # never the average of ratios
+
+  - name: output_tokens_per_second
+    description: Output tokens served per second, the throughput users feel.
+    source: mart_inference_throughput.output_tokens_per_second
+    grain: [model, minute_bucket]
+    aggregation: sum(output_tokens) / 60
+
+  - name: cost_per_successful_request_usd
+    description: >
+      Total GPU cost over successful requests only. Failures stay in the
+      numerator because they are paid for, and out of the denominator because
+      they delivered nothing.
+    source: mart_unit_economics.cost_per_successful_request_usd
+    grain: [model, gpu_type, hour_bucket]
+    aggregation: sum(gpu_cost_usd) / sum(successful_requests)
+    reaggregation: ratio_of_sums
+    edge_cases:
+      - Batched requests divide GPU seconds by batch size.
+      - An hour with zero successes returns null, never infinity.
+
+  - name: cold_start_rate
+    description: Share of requests that paid a container start.
+    source: mart_cold_start.cold_start_rate
+    grain: [model]
+    aggregation: ratio_of_sums
